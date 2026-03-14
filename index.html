@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales and AMC Entry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+   
+</head>
+<body>
+    <div class="top-navbar">
+        <h5>SALES AND AMC ENTRY</h5>
+        <button class="btn-save-nav">Save</button>
+    </div>
+    <div class="page-wrapper">
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <div class="section-box h-100">
+                    <div class="section-title">Invoice Details:</div>
+                    <input type="hidden" id="transactionId" name="trans_id" value="">
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label">Invoice Number <span class="req">*</span></label>
+                            <div style="position:relative;">
+                                <input type="text" id="invoiceNumber" name="invno"
+                                    class="form-control" data-state=""
+                                    placeholder="Loading..." readonly
+                                    style="background:#f8f9fb; font-weight:600; color:#1b3a5c;">
+                                <span id="invnoLoader" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:11px;color:#888;display:none;">⏳</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Invoice Date <span class="req">*</span></label>
+                            <input type="date" id="invoiceDate" name="invdate" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Type <span class="req">*</span></label>
+                        <select id="billType" name="bill_type" class="form-select">
+                            <option value="">Select Option</option>
+                            <option value="SALES">Sales</option>
+                            <option value="AMC">AMC</option>
+                            <option value="INSTALLATION">Installation</option>
+                        </select>
+                    </div>
+
+                    <div id="amcTypeRow" class="mb-2" style="display:none;">
+                        <label class="form-label">AMC Type <span class="req">*</span></label>
+                        <select id="AMCType" name="amctype" class="form-select">
+                            <option value="">Select AMC Type</option>
+                        </select>
+                    </div>
+
+                    <div id="installationDateRow" style="display:none;">
+                        <label class="form-label">Installation Date <span class="req">*</span></label>
+                        <input type="date" id="installationDate" name="instdate" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="section-box h-100">
+                    <div class="section-title mb-2">Customer Details: <span class="req">*</span></div>
+                    <input type="hidden" id="billingAddress"  name="address"          value="">
+                    <input type="hidden" id="billingContact"  name="contact"          value="">
+                    <input type="hidden" id="billingGstNumber" name="gst"             value="">
+                    <input type="hidden" id="billingArea"     name="area"             value="">
+                    <input type="hidden" id="billingState"    name="state"            value="">
+                    <input type="hidden" id="shippingAddress" name="shipping_address" value="">
+                    <input type="hidden" id="shippingArea"    name="shipping_area"    value="">
+                    <input type="hidden" id="shippingContact" name="shipping_contact" value="">
+
+                    <div class="input-group mb-3">
+                        <select id="companyNameSelectDD" name="companyname" class="form-select">
+                            <option value="">Select Options</option>
+                        </select>
+                        <button type="button" class="btn-add-customer">+ Customer</button>
+                    </div>
+
+                    <div class="row g-0">
+                        <div class="col-md-6 pe-3" style="border-right:1px solid #e0e5ee;">
+                            <div class="bs-title mb-1">Billing To:</div>
+                            <hr>
+                            <p class="info-text">Address: <span id="dispBillingAddress">-</span></p>
+                            <p class="info-text">Contact No.: <span id="dispBillingContact">-</span></p>
+                            <p class="info-text">GST No.: <span id="dispBillingGst">-</span></p>
+                        </div>
+                        <div class="col-md-6 ps-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="bs-title">Shipping To:</span>
+                                <button type="button" class="btn-change">Change</button>
+                            </div>
+                            <hr>
+                            <p class="info-text">Address: <span id="dispShippingAddress">-</span></p>
+                            <p class="info-text">Area: <span id="dispShippingArea">-</span></p>
+                            <p class="info-text">Contact No.: <span id="dispShippingContact">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="items-wrapper mb-3">
+            <div class="table-responsive">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th style="width:40px;">NO.</th>
+                            <th>ITEM / SERVICE <span class="req">*</span>
+                                <button class="btn-add-inline">+ ADD</button>
+                            </th>
+                            <th style="width:80px;">QTY <span class="req">*</span></th>
+                            <th style="width:120px;">RATE TYPE</th>
+                            <th style="width:70px;">GST% <span class="req">*</span></th>
+                            <th style="width:80px;">RATE <span class="req">*</span></th>
+                            <th style="width:110px;">DISC TYPE</th>
+                            <th style="width:95px;">DISCOUNT <span class="req">*</span></th>
+                            <th style="width:70px;">TOTAL</th>
+                            <th style="width:80px;">WTY/MO <span class="req">*</span></th>
+                            <th style="width:80px;">SR. NO.</th>
+                            <th style="width:55px;">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsBody">
+                    </tbody>
+                </table>
+            </div>
+            <button class="btn-add-item">+ Add Item</button>
+        </div>
+        <div class="totals-section mb-3">
+            <div class="row">
+                <input type="hidden" id="preTaxAmount"  name="grossamt"   value="0">
+                <input type="hidden" id="totalDiscount" name="totaldisc"  value="0">
+                <input type="hidden" id="SGST"          name="sgst"       value="0">
+                <input type="hidden" id="CGST"          name="cgst"       value="0">
+                <input type="hidden" id="IGST"          name="igst"       value="0">
+                <input type="hidden" id="totalAmount"   name="totalamt"   value="0">
+                <div class="col-md-6 pe-4" style="border-right:1px solid #e0e5ee;">
+                    <div class="total-row">
+                        <span class="t-label">Pre Tax Amount</span>
+                        <span class="t-val" id="dispPreTax">0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span class="t-label">Total Discount</span>
+                        <span class="t-val" id="dispDiscount">0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span class="t-label">SGST</span>
+                        <span class="t-val" id="dispSGST">0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span class="t-label">CGST</span>
+                        <span class="t-val" id="dispCGST">0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span class="t-label">IGST</span>
+                        <span class="t-val" id="dispIGST">0.00</span>
+                    </div>
+                </div>
+                <div class="col-md-6 ps-4">
+                    <div class="charge-row">
+                        <span class="c-label">Add Charge</span>
+                        <input type="number" id="addCharge" name="addamt" class="charge-input" value="0" min="0">
+                    </div>
+                    <div class="charge-row">
+                        <span class="c-label">Less Charge</span>
+                        <input type="number" id="lessCharge" name="lessamt" class="charge-input" value="0" min="0">
+                    </div>
+                    <div class="roundoff-row">
+                        <span class="r-label">Round Off</span>
+                        <div class="d-flex align-items-center gap-2">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="roundOffToggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="r-val" id="dispRoundOff">0.00</span>
+                            <input type="hidden" id="roundOff" name="roundoff" value="0">
+                        </div>
+                    </div>
+                    <div class="grand-total-row">
+                        <span class="g-label">Total Amount</span>
+                        <span class="g-val" id="dispTotalAmount">0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-section mb-3">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="mb-2">
+                        <label class="bottom-left-label">Contract From</label>
+                        <input type="date" class="form-control" value="2026-03-03">
+                    </div>
+                    <div class="mb-2">
+                        <label class="bottom-left-label">Contract To</label>
+                        <input type="date" class="form-control" value="2027-03-03">
+                    </div>
+                    <div>
+                        <label class="bottom-left-label">No. Service</label>
+                        <input type="number" class="form-control" value="0">
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="mb-2">
+                        <label class="bottom-left-label">Remarks</label>
+                        <textarea id="remark" name="remark" class="remarks-textarea" placeholder="Remarks"></textarea>
+                    </div>
+                    <div class="mb-2">
+                        <label class="bottom-left-label">Terms Name <span class="req">*</span></label>
+                        <select id="termsAndConditionsDD" name="terms_name" class="form-select">
+                            <option value="">Select Option</option>
+                        </select>
+                    </div>
+                    <div>
+                        <textarea id="termsAndConditionsDesc" name="terms_desc" class="remarks-textarea" placeholder="Enter Description"></textarea>
+                    </div>
+                </div>
+            </div>
+        <div class="footer-bar">
+            <button class="btn-cancel">Cancel</button>
+            <button class="btn-save-footer">Save</button>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/sale.js"></script>
+</body>
+</html>
